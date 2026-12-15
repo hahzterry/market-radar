@@ -12,6 +12,7 @@ import { Account, JsonRpcProvider, KeyPair, KeyPairSigner } from "near-api-js";
 const [keyFile, outDir] = process.argv.slice(2);
 if (!keyFile || !outDir) throw new Error("usage: node deploy.mjs <funded-account-key.json> <keys-out-dir>");
 const root = JSON.parse(readFileSync(keyFile, "utf8"));
+root.account_id = root.account_id || "oddz.testnet";
 const provider = new JsonRpcProvider({ url: "https://rpc.testnet.fastnear.com" });
 const rootAcct = new Account(root.account_id, provider, KeyPairSigner.fromSecretKey(root.private_key));
 const NEAR = 10n ** 24n;
@@ -42,16 +43,83 @@ for (const who of [pools.accountId, ops.accountId]) {
   await ops.callFunction({ contractId: token.accountId, methodName: "mint", args: { account_id: who, amount: "0" }, gas: 30n * TGAS });
 }
 
-const ns = (iso) => String(BigInt(Date.parse(iso)) * 1_000_000n);
-// [title, category, outcomes, closes (UTC), seed odds in %]
+const ns = (iso) =>
+  String(BigInt(Date.parse(iso)) * 1_000_000n);
+
+// ODDZ.today — Celebrity, Hip-Hop & Internet Culture
+// [title, category, outcomes, closes UTC, simulated seed odds]
+
 const MARKETS = [
-  ["Will Bitcoin be above $100,000 on December 31, 2026?", "crypto", ["Yes", "No"], "2026-12-31T23:59:00Z", [6, 94]],
-  ["Will Bitcoin be above $75,000 on November 30, 2026?", "crypto", ["Yes", "No"], "2026-11-30T23:59:00Z", [45, 55]],
-  ["Will Ethereum be above $2,000 on November 30, 2026?", "crypto", ["Yes", "No"], "2026-11-30T23:59:00Z", [55, 45]],
-  ["Will Solana be above $100 on December 31, 2026?", "crypto", ["Yes", "No"], "2026-12-31T23:59:00Z", [25, 75]],
-  ["Chelsea vs Leeds United (Premier League, Nov 21)", "football", ["Chelsea", "Draw", "Leeds United"], "2026-11-21T15:00:00Z", [52, 25, 23]],
-  ["Real Madrid vs Celta Vigo (La Liga, Nov 21)", "football", ["Real Madrid", "Draw", "Celta Vigo"], "2026-11-21T20:00:00Z", [82, 11, 7]],
-  ["Liverpool vs Manchester United (Premier League, Nov 22)", "football", ["Liverpool", "Draw", "Manchester United"], "2026-11-22T16:30:00Z", [56, 22, 22]],
+  [
+    "Will Kai Cenat announce a movie acting role before 2027?",
+    "streamers",
+    ["Yes", "No"],
+    "2026-12-31T23:59:00Z",
+    [50, 50]
+  ],
+  [
+    "Will Diddy publicly name Jay-Z in a court filing or sworn testimony by June 2027?",
+    "celebrity",
+    ["Yes", "No"],
+    "2027-06-30T23:59:00Z",
+    [50, 50]
+  ],
+  [
+    "Will IShowSpeed announce a boxing match before February 2027?",
+    "streamers",
+    ["Yes", "No"],
+    "2027-01-31T23:59:00Z",
+    [50, 50]
+  ],
+  [
+    "Will Avengers: Doomsday gross $1 billion worldwide before January 15?",
+    "entertainment",
+    ["Yes", "No"],
+    "2027-01-14T23:59:00Z",
+    [50, 50]
+  ],
+  [
+    "Will 50 Cent officially announce a new album by March 2027?",
+    "hiphop",
+    ["Yes", "No"],
+    "2027-03-31T23:59:00Z",
+    [50, 50]
+  ],
+  [
+    "Will Sauce Walka be found guilty by July 2027?",
+    "hiphop",
+    ["Yes", "No"],
+    "2027-07-31T23:59:59Z",
+    [50, 50]
+  ],
+  [
+    "Will Donald Trump publicly mention GTA 6 before February 2027?",
+    "wtf",
+    ["Yes", "No"],
+    "2027-01-31T23:59:00Z",
+    [50, 50]
+  ],
+  [
+    "Will a Billboard Hot 100 charting rapper announce retirement before 2027?",
+    "hiphop",
+    ["Yes", "No"],
+    "2026-12-31T23:59:00Z",
+    [50, 50]
+  ],
+  [
+    "Will Floyd Mayweather announce another fight by May 2027?",
+    "celebrity",
+    ["Yes", "No"],
+    "2027-07-31T23:59:59Z",
+    [50, 50]
+  ],
+  [
+    "Will Druski publicly reveal a romantic relationship by May 2027?",
+    "celebrity",
+    ["Yes", "No"],
+    "2027-07-31T23:59:59Z",
+    [50, 50]
+  ],
 ];
 
 // The operator funds its own balance in the pools, then seeds each market.
