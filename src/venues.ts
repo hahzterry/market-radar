@@ -14,8 +14,30 @@ export interface Market {
   volume_unit: "USD" | "USDC" | "contracts" | "MANA";
   closes_at: string | null;
   url: string;
+  referral_url?: string | null;
 }
+export const REFERRAL_URLS = {
+  kalshi: process.env.KALSHI_REFERRAL_URL?.trim() || null,
+  polymarket: process.env.POLYMARKET_REFERRAL_URL?.trim() || null,
+};
 
+export function getReferralUrl(venue: Venue): string | null {
+  if (venue !== "kalshi" && venue !== "polymarket") {
+    return null;
+  }
+
+  const value = REFERRAL_URLS[venue];
+
+  if (!value) return null;
+
+  try {
+    const url = new URL(value);
+
+    return url.protocol === "https:" && !url.username && !url.password ? url.toString() : null;
+  } catch {
+    return null;
+  }
+}
 export const VENUES: Record<Venue, { name: string; trust: "regulated" | "high" | "medium" | "play_money"; trustScore: number; money: string; note: string }> = {
   kalshi: { name: "Kalshi", trust: "regulated", trustScore: 1, money: "USD", note: "CFTC-regulated US exchange." },
   polymarket: { name: "Polymarket", trust: "high", trustScore: 0.9, money: "USDC", note: "Largest crypto prediction market by volume; UMA-resolved." },
@@ -35,7 +57,7 @@ const TIMEOUT_MS = 4000;
 
 export async function getJson(url: string): Promise<any> {
   const res = await fetch(url, {
-    headers: { accept: "application/json", "user-agent": "market-radar-paybox-plugin" },
+    headers: { accept: "application/json", "user-agent": "oddz-today" },
     signal: AbortSignal.timeout(TIMEOUT_MS),
   });
   if (!res.ok) throw new Error(`${new URL(url).host} returned HTTP ${res.status}`);
@@ -86,6 +108,7 @@ function polymarketMarket(m: any, event: any): Market | null {
     volume_unit: "USD",
     closes_at: iso(m.endDate),
     url: `https://polymarket.com/event/${event?.slug ?? m.slug}`,
+    referral_url: getReferralUrl("polymarket"),
   };
 }
 
@@ -132,6 +155,7 @@ function kalshiMarket(m: any, series: any): Market | null {
     volume_unit: "contracts",
     closes_at: iso(m.close_ts ?? m.close_time),
     url: `https://kalshi.com/markets/${seriesTicker.toLowerCase()}`,
+    referral_url: getReferralUrl("kalshi"),
   };
 }
 

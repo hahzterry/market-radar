@@ -147,14 +147,14 @@ export function App() {
         </>}
       </main>
       <footer className="site-footer">
-        <div className="foot-brand"><img src="/radar.svg" alt="" /> <b>Market Radar</b> <span className="muted">· buy on Solana with Jupiter · fund anywhere with NEAR Intents</span></div>
+        <div className="foot-brand"><img src="/radar.svg" alt="" /> <b>ODDZ.today</b> <span className="muted">· buy on Solana with Jupiter · fund anywhere with NEAR Intents</span></div>
         <nav>
-          <a href="https://github.com/Bellickkruz/market-radar" target="_blank" rel="noreferrer">GitHub</a>
+          <a href="https://github.com/hahzterry/market-radar" target="_blank" rel="noreferrer">GitHub</a>
           <a href="https://developers.jup.ag/docs/prediction" target="_blank" rel="noreferrer">Jupiter Prediction API</a>
           <a href="https://testnet.nearblocks.io/address/pools.mradar-mwcw3x85.testnet" target="_blank" rel="noreferrer">Radar Pools contract</a>
           <a href="https://docs.near-intents.org" target="_blank" rel="noreferrer">NEAR Intents</a>
         </nav>
-        <p className="muted">Market Radar never holds your money: Solana buys are signed and sent by your own wallet, and NEAR Intents funding goes from your wallet straight to your own venue account. Prices are live quotes, not advice. Check that prediction markets are legal where you live.</p>
+        <p className="muted">ODDZ.today never holds your money: Solana buys are signed and sent by your own wallet, and NEAR Intents funding goes from your wallet straight to your own venue account. Prices are live quotes, not advice. Check that prediction markets are legal where you live.</p>
       </footer>
     </>
   );
@@ -170,7 +170,7 @@ function Header({ net, setNet }: { net: Net; setNet: (n: Net) => void }) {
   };
   return (
     <header className="header">
-      <a className="logo" href="/"><img src="/radar.svg" alt="" /> <b>Market<span>Radar</span></b></a>
+      <a className="logo" href="/"><img src="/radar.svg" alt="" /> <b>ODDZ<span>.today</span></b></a>
       <span className="row" style={{ gap: 8 }}>
         <span className="netswitch" role="group" aria-label="Network">
           <button className={net === "mainnet" ? "on" : ""} onClick={() => setNet("mainnet")}>Mainnet</button>

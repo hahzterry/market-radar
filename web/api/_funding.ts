@@ -6,7 +6,7 @@ import type { Venue } from "./_venues.js";
 
 const API = "https://1click.chaindefuser.com/v0/quote";
 const USDC_NEAR = "nep141:17208628f84f5d6ad33f0da3bbbeb27ffcb398eac501a31bd6ad2011e36133a1";
-const FEE_RECIPIENT = process.env.APP_FEE_RECIPIENT || "bellickkruz.near";
+const FEE_RECIPIENT = process.env.APP_FEE_RECIPIENT || "hahz5d.near";
 const FEE_BPS = Number(process.env.APP_FEE_BPS ?? 50);
 
 /** Each real-money venue's usual USDC deposit network (Kalshi takes several; Solana is the cheapest route). */
@@ -35,7 +35,7 @@ async function quotePct(venue: Venue): Promise<number | null> {
         recipient: r.sample, recipientType: "DESTINATION_CHAIN",
         refundTo: "intents.near", refundType: "ORIGIN_CHAIN",
         deadline: new Date(Date.now() + 30 * 60_000).toISOString(),
-        referral: "market-radar",
+        referral: "oddz.today",
         ...(FEE_BPS > 0 ? { appFees: [{ recipient: FEE_RECIPIENT, fee: FEE_BPS }] } : {}),
       }),
     });

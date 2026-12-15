@@ -9,8 +9,8 @@ import { Account, JsonRpcProvider, KeyPairSigner } from "near-api-js";
 import { ed25519 } from "@noble/curves/ed25519";
 import bs58 from "bs58";
 
-export const POOLS_CONTRACT = process.env.POOLS_CONTRACT || "pools.mradar-mwcw3x85.testnet";
-export const POOLS_TOKEN = process.env.POOLS_TOKEN || "tusd.mradar-mwcw3x85.testnet";
+export const POOLS_CONTRACT = process.env.POOLS_CONTRACT || "pools.hahzterry.testnet";
+export const POOLS_TOKEN = process.env.POOLS_TOKEN || "tusd.hahzterry.testnet";
 const RPC = "https://rpc.testnet.fastnear.com";
 const TGAS = 1_000_000_000_000n;
 const D = 1_000_000n;

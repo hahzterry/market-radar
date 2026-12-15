@@ -1,37 +1,56 @@
 :root {
-  --bg: #f6f8fb;
-  --card: #ffffff;
-  --raised: #f1f4f8;
-  --ink: #0b1324;
-  --muted: #5b6577;
-  --line: #e3e8ef;
-  --accent: #12a368;
-  --accent-ink: #ffffff;
-  --accent-soft: #e6f7ef;
-  --navy: #0b1324;
-  --yes: #12a368;
-  --no: #d9483b;
-  --bad: #c0392b;
-  --bad-soft: #fdecea;
-  --shadow: 0 1px 2px rgb(11 19 36 / 5%), 0 8px 24px rgb(11 19 36 / 6%);
-  color-scheme: light;
+  --bg: #090910;
+  --card: #191426;
+  --raised: #241b35;
+  --ink: #fff5fc;
+  --muted: #bcb0cc;
+  --line: #40304f;
+  --accent: #ff3d9a;
+  --accent-ink: #090910;
+  --accent-soft: #39182f;
+  --navy: #30183e;
+  --yes: #39efa3;
+  --no: #ff526e;
+  --bad: #ff7890;
+  --bad-soft: #381727;
+  --shadow: 0 8px 30px rgb(0 0 0 / 35%);
+  color-scheme: dark;
 }
 :root[data-theme="dark"] {
-  --bg: #070c17;
-  --card: #0f1828;
-  --raised: #152036;
-  --ink: #eef2f8;
-  --muted: #9aa5b8;
-  --line: #1f2b42;
-  --accent: #2ee59d;
-  --accent-ink: #062016;
-  --accent-soft: #0d2a20;
-  --yes: #2ee59d;
-  --no: #ff7a6b;
-  --bad: #ff7a6b;
-  --bad-soft: #2c1414;
-  --shadow: 0 1px 2px rgb(0 0 0 / 40%), 0 8px 24px rgb(0 0 0 / 35%);
+  --bg: #090910;
+  --card: #191426;
+  --raised: #241b35;
+  --ink: #fff5fc;
+  --muted: #bcb0cc;
+  --line: #40304f;
+  --accent: #ff3d9a;
+  --accent-ink: #090910;
+  --accent-soft: #39182f;
+  --navy: #30183e;
+  --yes: #39efa3;
+  --no: #ff526e;
+  --bad: #ff7890;
+  --bad-soft: #381727;
+  --shadow: 0 8px 30px rgb(0 0 0 / 35%);
   color-scheme: dark;
+}
+:root[data-theme="light"] {
+  --bg: #fff5f8;
+  --card: #ffffff;
+  --raised: #f9eaf4;
+  --ink: #21152e;
+  --muted: #69556f;
+  --line: #e7cde0;
+  --accent: #b51b70;
+  --accent-ink: #ffffff;
+  --accent-soft: #fce1ef;
+  --navy: #30183e;
+  --yes: #08794e;
+  --no: #bc244b;
+  --bad: #b51d43;
+  --bad-soft: #ffe4eb;
+  --shadow: 0 8px 28px rgb(91 30 83 / 10%);
+  color-scheme: light;
 }
 
 * { box-sizing: border-box; }
@@ -205,13 +224,13 @@ footer.site-footer { max-width: 1120px; text-align: left; display: grid; gap: 10
 /* 3D radar */
 .radar-stage { perspective: 900px; height: 330px; display: grid; place-items: center; }
 .radar { position: relative; width: 300px; height: 300px; border-radius: 50%; transform: rotateX(58deg) rotateZ(-8deg); transform-style: preserve-3d;
-  background: radial-gradient(circle at 50% 50%, rgba(18,163,104,.10), rgba(11,19,36,.02) 70%); box-shadow: 0 30px 60px -20px rgba(11,19,36,.35), inset 0 0 0 1px rgba(18,163,104,.35); }
-:root[data-theme="dark"] .radar { background: radial-gradient(circle, rgba(46,229,157,.12), rgba(0,0,0,0) 70%); box-shadow: 0 30px 80px -20px rgba(46,229,157,.25), inset 0 0 0 1px rgba(46,229,157,.4); }
+  background: radial-gradient(circle at 50% 50%, rgba(255,61,154,.10), rgba(30,12,48,.02) 70%); box-shadow: 0 30px 60px -20px rgba(30,12,48,.35), inset 0 0 0 1px rgba(255,61,154,.35); }
+:root[data-theme="dark"] .radar { background: radial-gradient(circle, rgba(255,61,154,.12), rgba(0,0,0,0) 70%); box-shadow: 0 30px 80px -20px rgba(255,61,154,.25), inset 0 0 0 1px rgba(255,61,154,.4); }
 .radar-rings { position: absolute; inset: 0; border-radius: 50%;
-  background: repeating-radial-gradient(circle, transparent 0 36px, rgba(18,163,104,.28) 36px 37px),
-    linear-gradient(90deg, transparent calc(50% - .5px), rgba(18,163,104,.25) 50%, transparent calc(50% + .5px)),
-    linear-gradient(0deg, transparent calc(50% - .5px), rgba(18,163,104,.25) 50%, transparent calc(50% + .5px)); }
-.radar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0deg 290deg, rgba(18,163,104,.05) 300deg, rgba(46,229,157,.55) 360deg); animation: spin 4s linear infinite; }
+  background: repeating-radial-gradient(circle, transparent 0 36px, rgba(255,61,154,.28) 36px 37px),
+    linear-gradient(90deg, transparent calc(50% - .5px), rgba(255,61,154,.25) 50%, transparent calc(50% + .5px)),
+    linear-gradient(0deg, transparent calc(50% - .5px), rgba(255,61,154,.25) 50%, transparent calc(50% + .5px)); }
+.radar-sweep { position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 0deg, transparent 0deg 290deg, rgba(255,61,154,.05) 300deg, rgba(255,61,154,.55) 360deg); animation: spin 4s linear infinite; }
 .radar-core { position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; margin: -5px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
 .blip { position: absolute; width: 0; height: 0; transform-style: preserve-3d; }
 .blip-dot { position: absolute; width: 12px; height: 12px; margin: -6px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); animation: blip 4s linear infinite; animation-delay: var(--delay); opacity: .35; }
@@ -257,8 +276,8 @@ footer.site-footer { max-width: 1120px; text-align: left; display: grid; gap: 10
 .flash { transition: color .3s; border-radius: 4px; }
 .flash.up { color: var(--yes); animation: glowUp 1.4s ease; }
 .flash.down { color: var(--no); animation: glowDown 1.4s ease; }
-@keyframes glowUp { 0% { background: rgba(18,163,104,.25); } 100% { background: transparent; } }
-@keyframes glowDown { 0% { background: rgba(217,72,59,.22); } 100% { background: transparent; } }
+@keyframes glowUp { 0% { background: rgba(57,239,163,.25); } 100% { background: transparent; } }
+@keyframes glowDown { 0% { background: rgba(255,82,110,.22); } 100% { background: transparent; } }
 @keyframes shimmer { to { background-position: -200% 0; } }
 .shimmer { display: inline-block; width: 90px; height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--raised), var(--line), var(--raised)); background-size: 200% 100%; animation: shimmer 1.2s linear infinite; vertical-align: middle; }
 .shimmer.wide { width: 100%; height: 18px; }
@@ -300,7 +319,7 @@ footer.site-footer { max-width: 1120px; text-align: left; display: grid; gap: 10
 /* Calm version for people who turn motion off */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
-  .radar-sweep { background: conic-gradient(from 20deg, transparent 0deg 290deg, rgba(46,229,157,.4) 360deg); }
+  .radar-sweep { background: conic-gradient(from 20deg, transparent 0deg 290deg, rgba(255,61,154,.4) 360deg); }
   .blip-dot, .blip-label { opacity: 1; }
 }
 @media (max-width: 420px) {
@@ -318,3 +337,36 @@ footer.site-footer { max-width: 1120px; text-align: left; display: grid; gap: 10
 .sol-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); cursor: pointer; text-align: left; background: none; border-left: 0; border-right: 0; border-bottom: 0; color: inherit; font: inherit; width: 100%; }
 .sol-row:hover b { color: var(--accent); }
 .sol-row .px { font-family: ui-monospace, Menlo, monospace; font-size: 13px; white-space: nowrap; }
+
+
+/* GTA-inspired Vice City theme — presentation only */
+:root {
+  --sunset: linear-gradient(115deg, #ffd23f, #ff884d 40%, #ff3d9a 75%, #a855f7);
+  --action: linear-gradient(110deg, #ffd23f, #ffad45);
+  --purple: #8b5cf6;
+  --ambient: radial-gradient(ellipse at 90% 0%, #482038 0%, transparent 45%), radial-gradient(ellipse at 0% 35%, #241337 0%, transparent 48%);
+}
+:root[data-theme="light"] { --ambient: radial-gradient(ellipse at 90% 0%, #ffe0ce, transparent 50%), radial-gradient(ellipse at 0% 35%, #f1d9ff, transparent 50%); }
+body { min-height: 100vh; background: var(--ambient), var(--bg); background-attachment: fixed; }
+.header { border-bottom: 1px solid var(--line); }
+.logo { font-weight: 900; letter-spacing: -.045em; }
+.logo span { color: var(--accent); }
+.top h1, .hero h1 { font-family: Impact, Haettenschweiler, "Arial Narrow", sans-serif; font-style: italic; font-weight: 900; text-transform: uppercase; letter-spacing: -.015em; line-height: 1.05; }
+.top h1 .accent, .hero h1 .accent { background: var(--sunset); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+:root[data-theme="light"] .top h1 .accent, :root[data-theme="light"] .hero h1 .accent { background: none; -webkit-text-fill-color: var(--accent); }
+.btn:not(.ghost):not(:disabled), :root[data-theme="dark"] .btn:not(.ghost):not(:disabled) { background: var(--action); color: #211426; box-shadow: 0 3px 0 #ad6820; }
+.btn:not(:disabled), .chip, .coin, .outcome, .price, .icon-btn { transition: border-color .18s, box-shadow .18s, filter .18s; }
+@media (hover: hover) { .btn:not(:disabled):hover { filter: brightness(1.08); } .chip:hover, .coin:hover, .outcome:not(:disabled):hover, .price:not(:disabled):hover { border-color: var(--accent); } }
+.card, .panel { border-top: 2px solid var(--purple); }
+.compare, .pool.flash { border-color: var(--accent); }
+.price.on.yes, .outcome.won { border-color: var(--yes); }
+.live-dot, .eyebrow { color: var(--yes); }
+.live-dot::before, .eyebrow::before { background: var(--yes); }
+.v-radar { background: linear-gradient(100deg, #7b28ad, #b51b70); }
+:root:not([data-theme="light"]) .pill-sol { color: #c4a3ff; }
+:root:not([data-theme="light"]) .v-limitless { background: #475569; }
+:root:not([data-theme="light"]) .testnet-banner { background: #30220f; color: #ffdc83; border-color: #75521f; }
+:root:not([data-theme="light"]) .net-tag { background: #30220f; color: #ffdc83; border-color: #75521f; }
+:root:not([data-theme="light"]) .pool-tag { color: #aebcff; border-color: #6679db; }
+:root[data-theme="light"] .blip.sol .blip-label { color: #6b21a8; }
+button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

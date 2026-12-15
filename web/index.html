@@ -1,26 +1,83 @@
+
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#ffffff" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+
+    <meta name="theme-color" content="#090910" />
+
     <script>
-      // Light by default; apply a saved dark choice before paint so it never flashes.
+      // Vice City dark theme by default.
       try {
-        if (localStorage.getItem("mr:theme") === "dark") document.documentElement.dataset.theme = "dark";
-      } catch (e) {}
+        const theme =
+          localStorage.getItem("oddz:theme") ||
+          localStorage.getItem("mr:theme") ||
+          "dark";
+
+        document.documentElement.dataset.theme =
+          theme === "light" ? "light" : "dark";
+      } catch (e) {
+        document.documentElement.dataset.theme = "dark";
+      }
     </script>
-    <title>Market Radar: find the best odds on any prediction market, buy on Solana</title>
-    <meta name="description" content="One search across Polymarket, Kalshi, Limitless, Manifold and Jupiter. Buy the best price on Solana from your own wallet, or fund any venue from any coin." />
-    <meta property="og:title" content="Market Radar on NEAR" />
-    <meta property="og:description" content="Find the best odds on any prediction market. Buy it on Solana, straight from your wallet." />
-    <link rel="icon" href="/radar.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+
+    <title>Oddz.today | One Search. Every Market. Live Odds.</title>
+
+    <meta
+      name="description"
+      content="Discover and compare live prediction market odds across Polymarket, Kalshi, Limitless, Manifold and Jupiter."
+    />
+
+    <meta property="og:title" content="Oddz.today" />
+
+    <meta
+      property="og:description"
+      content="One search. Every market. Live odds."
+    />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://oddz.today/" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Oddz.today" />
+
+    <link rel="canonical" href="https://oddz.today/" />
+
+    <link
+      rel="icon"
+      href="/radar.svg"
+      type="image/svg+xml"
+    />
+
+    <!-- GTA-inspired typography -->
+    <link
+      rel="preconnect"
+      href="https://fonts.googleapis.com"
+    />
+
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;0,900;1,700;1,800;1,900&family=Space+Grotesk:wght@400;500;600;700&family=Rajdhani:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
+
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+
+    <script
+      type="module"
+      src="/src/main.tsx"
+    ></script>
   </body>
 </html>

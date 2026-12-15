@@ -11,7 +11,7 @@ const API = "https://1click.chaindefuser.com/v0";
  * base fee, so at 50 bps the user pays ~0.3% more than without Market Radar, Market Radar
  * receives 0.25%, and the venue account still receives the exact USDC amount.
  */
-export const FEE_RECIPIENT = import.meta.env.VITE_APP_FEE_RECIPIENT || "bellickkruz.near";
+export const FEE_RECIPIENT = import.meta.env.VITE_APP_FEE_RECIPIENT || "hahz5d.near";
 export const FEE_BPS = Number(import.meta.env.VITE_APP_FEE_BPS ?? 50);
 /** The share that reaches Market Radar, in percent (1Click keeps the other half). */
 export const OUR_FEE_PCT = FEE_BPS / 2 / 100;
@@ -161,7 +161,7 @@ export async function quote(p: {
       refundTo: p.refundTo?.trim() || SAMPLE[p.origin.chain],
       refundType: "ORIGIN_CHAIN",
       deadline: new Date(Date.now() + 30 * 60_000).toISOString(),
-      referral: "market-radar",
+      referral: "oddz.today",
       ...(FEE_BPS > 0 ? { appFees: [{ recipient: FEE_RECIPIENT, fee: FEE_BPS }] } : {}),
     }),
   });
