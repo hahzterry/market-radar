@@ -11,7 +11,7 @@ import bs58 from "bs58";
 
 export const POOLS_CONTRACT = process.env.POOLS_CONTRACT || "pools.oddz.testnet";
 export const POOLS_TOKEN = process.env.POOLS_TOKEN || "tusd.oddz.testnet";
-const RPC = "https://rpc.testnet.near.org";
+const RPC = "https://near-testnet.drpc.org";
 const TGAS = 1_000_000_000_000n;
 const D = 1_000_000n;
 const FAST = "EXECUTED_OPTIMISTIC" as const;

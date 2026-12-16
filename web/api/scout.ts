@@ -172,7 +172,7 @@ interface PoolMarket { id: string; title: string; category: string; outcomes: st
 
 async function openPools(): Promise<PoolMarket[]> {
   try {
-    const res = await fetch("https://rpc.testnet.near.org", {
+    const res = await fetch("https://near-testnet.drpc.org", {
       method: "POST",
       headers: { "content-type": "application/json" },
       signal: AbortSignal.timeout(3000),
