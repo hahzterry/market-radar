@@ -5,7 +5,7 @@
 // and payouts only ever go to the position's owner.
 //
 // Env: OPS_ACCOUNT_ID, OPS_PRIVATE_KEY (the pools operator), optional POOLS_CONTRACT, POOLS_TOKEN.
-import { Account, JsonRpcProvider, KeyPairSigner } from "near-api-js";
+import { Account, JsonRpcProvider, KeyPairSigner, KeyPair } from "near-api-js";
 import { ed25519 } from "@noble/curves/ed25519";
 import bs58 from "bs58";
 
@@ -46,7 +46,10 @@ function ops() {
     contract: POOLS_CONTRACT,
     token: POOLS_TOKEN,
     rpc: RPC,
-    hasPrivateKey: Boolean(key)
+    hasPrivateKey: Boolean(key),
+    publicKey: KeyPair.fromString(
+      key as `ed25519:${string}`
+    ).getPublicKey().toString()
   });
 
   return new Account(
@@ -72,15 +75,92 @@ function isKey(owner: unknown): owner is string {
 // ---------------------------------------------------------------- free test dollars
 
 async function faucet(owner: string) {
-  const balance = BigInt(await view<string>("get_balance", { owner }));
-  if (balance >= 10n * D) return json(200, { ok: true, skipped: "You still have test dollars" });
-  const o = ops();
-  await o.callFunction({ contractId: POOLS_TOKEN, methodName: "mint", args: { account_id: o.accountId, amount: String(100n * D) }, gas: 30n * TGAS, waitUntil: FAST });
-  await o.callFunction({
-    contractId: POOLS_TOKEN, methodName: "ft_transfer_call", deposit: 1n, gas: 100n * TGAS, waitUntil: FAST,
-    args: { receiver_id: POOLS_CONTRACT, amount: String(100n * D), msg: JSON.stringify({ owner }) },
-  });
-  return json(200, { ok: true });
+  let stage = "check_balance";
+
+  try {
+    const before = BigInt(
+      await view<string>("get_balance", { owner })
+    );
+
+    if (before >= 10n * D) {
+      return json(200, {
+        ok: true,
+        skipped: "You still have test dollars",
+        balance: before.toString()
+      });
+    }
+
+    stage = "initialize_operator";
+    const o = ops();
+
+    stage = "mint_test_dollars";
+
+    console.log("[ODDZ FAUCET] Minting", {
+      operator: o.accountId,
+      token: POOLS_TOKEN
+    });
+
+    await o.callFunction({
+      contractId: POOLS_TOKEN,
+      methodName: "mint",
+      args: {
+        account_id: o.accountId,
+        amount: String(100n * D)
+      },
+      gas: 30n * TGAS,
+      waitUntil: "FINAL"
+    });
+
+    stage = "transfer_test_dollars";
+
+    await o.callFunction({
+      contractId: POOLS_TOKEN,
+      methodName: "ft_transfer_call",
+      deposit: 1n,
+      gas: 100n * TGAS,
+      waitUntil: "FINAL",
+      args: {
+        receiver_id: POOLS_CONTRACT,
+        amount: String(100n * D),
+        msg: JSON.stringify({ owner })
+      }
+    });
+
+    stage = "verify_player_balance";
+
+    const after = BigInt(
+      await view<string>("get_balance", { owner })
+    );
+
+    if (after < before + 100n * D) {
+      throw new Error(
+        "Transfer completed but player credit could not be verified"
+      );
+    }
+
+    console.log("[ODDZ FAUCET] SUCCESS", {
+      before: before.toString(),
+      after: after.toString()
+    });
+
+    return json(200, {
+      ok: true,
+      balance: after.toString(),
+      credited: String(100n * D)
+    });
+
+  } catch (e) {
+    console.error("[ODDZ FAUCET] FAILED", {
+      stage,
+      error: errText(e)
+    });
+
+    return json(422, {
+      ok: false,
+      stage,
+      error: errText(e)
+    });
+  }
 }
 
 // ---------------------------------------------------------------- signed bets and payouts
