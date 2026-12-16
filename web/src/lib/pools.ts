@@ -3,9 +3,9 @@
 import { ed25519 } from "@noble/curves/ed25519";
 import bs58 from "bs58";
 
-export const POOLS_CONTRACT = "pools.mradar-mwcw3x85.testnet";
+export const POOLS_CONTRACT = "pools.oddz.testnet";
 export const EXPLORER = "https://testnet.nearblocks.io/address/";
-const RPC = "https://rpc.testnet.fastnear.com";
+const RPC = "https://rpc.testnet.near.org";
 const KEY = "mr:pools:secret";
 export const D = 1_000_000;
 

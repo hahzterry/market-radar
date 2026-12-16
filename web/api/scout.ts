@@ -167,12 +167,12 @@ const c1 = (usd: number) => Math.round(usd * 1000) / 10;
 
 // ---------------------------------------------------------------- Radar Pools (our NEAR testnet market)
 
-const POOLS_CONTRACT = process.env.POOLS_CONTRACT || "pools.mradar-mwcw3x85.testnet";
+const POOLS_CONTRACT = process.env.POOLS_CONTRACT || "pools.oddz.testnet";
 interface PoolMarket { id: string; title: string; category: string; outcomes: string[]; pools: string[]; closes_at: string; status: string }
 
 async function openPools(): Promise<PoolMarket[]> {
   try {
-    const res = await fetch("https://rpc.testnet.fastnear.com", {
+    const res = await fetch("https://rpc.testnet.near.org", {
       method: "POST",
       headers: { "content-type": "application/json" },
       signal: AbortSignal.timeout(3000),
