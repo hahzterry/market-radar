@@ -2,7 +2,7 @@
 name = "radar-test-usd"
 version = "0.1.0"
 edition = "2021"
-description = "Test-only NEP-141 dollar (tUSD) for Radar Pools on testnet"
+description = "Test-only NEP-141 dollar (tUSD) for ODDZ.today Pools on testnet"
 license = "MIT"
 
 [lib]

@@ -203,7 +203,7 @@ export function PoolsPanel({ onOpen }: { onOpen: (id?: string) => void }) {
     <section className="panel pools-panel">
       <header className="panel-head">
         <div>
-          <h2>Radar Pools <span className="net-tag">NEAR testnet</span></h2>
+          <h2>ODDZ.today Pools <span className="net-tag">NEAR testnet</span></h2>
           <p className="muted small">Our own prediction market contract on NEAR. Test money, no wallet.</p>
         </div>
       </header>

@@ -89,7 +89,7 @@ export function Pools({ focus }: { focus?: string }) {
   return (
     <>
       <section className="hero">
-        <h1>Radar Pools <span className="accent">on NEAR</span></h1>
+        <h1>ODDZ.today Pools <span className="accent">on NEAR</span></h1>
         <p className="lead">
           Our own prediction market, running as a smart contract on the NEAR blockchain. Back an outcome; when the result is in,
           everyone who backed the winner splits the whole pot. Crypto prices and football, plus a 2-minute Bitcoin round.
@@ -135,7 +135,7 @@ export function Pools({ focus }: { focus?: string }) {
       {settled.map((m) => <MarketCard key={m.id} m={m} pos={positions[m.id]} balance={balance ?? 0} onDone={load} say={say} />)}
 
       <section className="card soft small">
-        <b>How Radar Pools works</b>
+        <b>How ODDZ.today Pools works</b>
         <ul className="muted">
           <li>Each outcome has its own pool. Its share of the pot is its price: 62% means the crowd puts it at about 62%.</li>
           <li>When the result is in, the winning pool's backers split the whole pot by stake. No order book, no market maker.</li>

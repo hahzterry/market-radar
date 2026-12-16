@@ -22,11 +22,11 @@ Prediction markets are not legal everywhere. Check before you trade.
 
 ---
 
-*Below: Market Radar as it was before this hackathon (built for the NEAR hackathon): search, comparison, funding venues from any coin through NEAR Intents, and Radar Pools on NEAR testnet.*
+*Below: Market Radar as it was before this hackathon (built for the NEAR hackathon): search, comparison, funding venues from any coin through NEAR Intents, and ODDZ.today Pools on NEAR testnet.*
 
 - **NEAR hackathon demo video (on X):** https://x.com/Bellickkruz/status/2120967045974225007
 - **What was built for the NEAR hackathon:** [`pre-hackathon...pre-solana`](https://github.com/Bellickkruz/market-radar/compare/pre-hackathon...pre-solana) (see [Disclosure](#disclosure))
-- **Radar Pools contract (NEAR testnet):** [`pools.mradar-mwcw3x85.testnet`](https://testnet.nearblocks.io/address/pools.mradar-mwcw3x85.testnet); switch the header to **Testnet** to use it
+- **ODDZ.today Pools contract (NEAR testnet):** [`pools.mradar-mwcw3x85.testnet`](https://testnet.nearblocks.io/address/pools.mradar-mwcw3x85.testnet); switch the header to **Testnet** to use it
 - **Other project by the same author:** [PayPact](https://github.com/Bellickkruz/paypact), escrowed invoice links on NEAR. The two projects share no code.
 
 ## The problem
@@ -41,13 +41,13 @@ The same question ("Will Bitcoin reach $100k by the end of 2026?") trades on sev
 
 Market Radar never holds money. The NEAR Intents deposit address forwards your coin, swapped to USDC, straight to your own venue account. If the swap can't complete, it refunds to an address you give.
 
-4. **Radar Pools: a prediction market on NEAR (testnet).** Flip the header switch from **Mainnet** to **Testnet** and Market Radar becomes a small prediction market of our own, running as a Rust smart contract on NEAR. It offers crypto price questions (BTC, ETH, SOL), football with three outcomes (home / draw / away), and a **Bitcoin round that opens and settles every 2 minutes**. It uses pool betting: each outcome has a pool, its share of the pot is its price, and the winners split the whole pot by stake. Players need no wallet: the browser holds a key that signs each bet, and a relay pays the gas. When a mainnet search matches one of our pools, a "Radar Pools · NEAR · testnet only" card appears in the results. **Real-money betting needs licences, so Radar Pools runs on testnet only**, with free test dollars.
+4. **ODDZ.today Pools: a prediction market on NEAR (testnet).** Flip the header switch from **Mainnet** to **Testnet** and Market Radar becomes a small prediction market of our own, running as a Rust smart contract on NEAR. It offers crypto price questions (BTC, ETH, SOL), football with three outcomes (home / draw / away), and a **Bitcoin round that opens and settles every 2 minutes**. It uses pool betting: each outcome has a pool, its share of the pot is its price, and the winners split the whole pot by stake. Players need no wallet: the browser holds a key that signs each bet, and a relay pays the gas. When a mainnet search matches one of our pools, a "Radar Pools · NEAR · testnet only" card appears in the results. **Real-money betting needs licences, so Radar Pools runs on testnet only**, with free test dollars.
 
 ## Try it (no wallet needed to see everything up to payment)
 
 | # | Do | See |
 |---|----|-----|
-| 0 | Open https://market-radar-taupe.vercel.app. | The home page is a live market screen. A 3D radar sweeps over Polymarket, Kalshi, Limitless, Manifold and Radar Pools. The **Price gaps right now** board lists popular questions with each venue's YES price, the cheapest highlighted and the gap in cents; prices flash when they change. **Fund any venue from** shows what $100 of USDC in a Polymarket account costs right now in NEAR, ETH, SOL, BTC and USDC (live NEAR Intents quotes). **Radar Pools** shows our NEAR testnet markets and the Bitcoin round countdown. |
+| 0 | Open https://market-radar-taupe.vercel.app. | The home page is a live market screen. A 3D radar sweeps over Polymarket, Kalshi, Limitless, Manifold and ODDZ.today Pools. The **Price gaps right now** board lists popular questions with each venue's YES price, the cheapest highlighted and the gap in cents; prices flash when they change. **Fund any venue from** shows what $100 of USDC in a Polymarket account costs right now in NEAR, ETH, SOL, BTC and USDC (live NEAR Intents quotes). **Radar Pools** shows our NEAR testnet markets and the Bitcoin round countdown. |
 | 1 | On the board, tap **Fund cheapest** on the Bitcoin $100k row, or search `bitcoin 100k`. | Results from Polymarket, Kalshi, Limitless and Manifold in about 2 s. A **📡 Same question on 3 venues** card shows Kalshi, Polymarket and Manifold side by side, with *cheapest* labels, the price gap in cents, the gap left **after fees**, and each venue's **All-in** price (fee and moving-money cost listed). |
 | 2 | Tap the YES price marked **cheapest** (with **Fund cheapest**, it's already selected). | A 4-step funding panel opens. Step 1 shows how many shares $50 buys and what they pay if YES wins. |
 | 3 | Step 2: paste any valid address for the network shown (for testing, `0x52908400098527886E0F7030069857D2E4169EE7`) and tick the box. | The box can't be ticked until the address fits the network. Step 3 shows **live NEAR Intents prices** for delivering exactly $50 of USDC there, paid in 10 different coins (for example "0.0246 ETH", "14.05 NEAR"). Routes with a current minimum say so ("min $100"). |
@@ -93,7 +93,7 @@ Prediction markets are not legal everywhere. Check before funding a venue.
 - **Seeding:** pools open with $100 of test money split by the odds on Kalshi and Polymarket at deploy time (`contracts/scripts/deploy.mjs`).
 
 **NEAR features used:**
-- **Radar Pools:** a NEAR smart contract (pool betting, NEP-141 deposits, ed25519-signed bets relayed for players without a wallet).
+- **ODDZ.today Pools:** a NEAR smart contract (pool betting, NEP-141 deposits, ed25519-signed bets relayed for players without a wallet).
 - **Funding real venues:** NEAR Intents 1Click API for cross-chain settlement, with NEAR and USDC on NEAR as payment options.
 
 ## Run it yourself
@@ -139,7 +139,7 @@ src/                  Market Radar PayBox plugin (pre-hackathon baseline, see be
 - **Mainnet only, by nature.** NEAR Intents has no testnet (hackathon FAQ Q-007). The app shows real quotes and real deposit addresses, but no end-to-end payment into a venue was made during the hackathon.
 - **Deposit addresses come from the user.** Market Radar can't look them up. The app checks the address format and asks the user to confirm the token and network their venue shows, because venues change these.
 - **Matching is heuristic.** Venues word the same question differently (for example "hit $150k" and "be above $149,999.99 by Dec 31"). The same wording can also settle on different rules (a different price source or deadline); the app says so and links each venue so users can read its rules before betting. Comparing the rulebooks automatically is on the roadmap.
-- **Radar Pools is testnet only, and its results are trusted.** A named operator posts each result with its source. A decentralised oracle and a challenge window are on the roadmap. The 2-minute rounds depend on Coinbase's public price API.
+- **ODDZ.today Pools is testnet only, and its results are trusted.** A named operator posts each result with its source. A decentralised oracle and a challenge window are on the roadmap. The 2-minute rounds depend on Coinbase's public price API.
 - **Pool prices move.** In pool betting, the final payout depends on bets placed after yours. The app shows the payout "as the pools stand now".
 - **Some routes have minimums.** For example, USDT on Tron currently needs $100 or more. The app shows the minimum instead of failing.
 
@@ -149,7 +149,7 @@ src/                  Market Radar PayBox plugin (pre-hackathon baseline, see be
 |---|---|---|
 | **Funding fee** | **Live on mainnet** | Every "fund this venue" swap carries a 0.5% NEAR Intents app fee (`appFees`, `web/src/lib/intents.ts`). 1Click splits app fees 50/50 and drops its own 0.2% base fee, so the user pays about 0.3% more than without Market Radar, **0.25% goes to `hahz5d.near`**, and the venue account still receives the exact USDC amount. The fee is included in every price shown before the user sends anything. Example: funding $100 into Polymarket costs ≈ $101.57 in ETH instead of ≈ $101.13, and Market Radar earns $0.25. |
 | **Venue referrals** | Built, waiting for codes | "Create an account on Polymarket / Kalshi / Limitless" links can carry Market Radar's referral link (`VITE_REF_POLYMARKET`, `VITE_REF_KALSHI`, `VITE_REF_LIMITLESS`), so venue referral programmes credit Market Radar for the users it sends. The links are switched on as soon as each programme's referral URL is added. |
-| **Radar Pools house fee** | Roadmap (mainnet) | A small cut (about 2%) of each settled pool, taken by the contract. It comes only with a licensed mainnet launch. |
+| **ODDZ.today Pools house fee** | Roadmap (mainnet) | A small cut (about 2%) of each settled pool, taken by the contract. It comes only with a licensed mainnet launch. |
 | **Premium tools** | Roadmap | Paid price-gap alerts, and an API for traders and AI agents. |
 
 The aggregator itself (search, comparison, price-gap board) stays free: it's what brings users to the paid funding step.
@@ -157,7 +157,7 @@ The aggregator itself (search, comparison, price-gap board) stays free: it's wha
 ## Roadmap
 
 - **Bet without leaving Market Radar.** Today the user opens an account and places the bet on the venue itself (Market Radar links there and handles the funding). Next, the user connects their own venue wallet and Market Radar places the order for them, signed by that wallet. Polymarket supports this for third-party apps through its order API and builder programme; it needs Polymarket's approval and careful key handling, so it was out of scope for the hackathon.
-- **Radar Pools on mainnet.** Only with the right licences in the countries served. It would also need a decentralised oracle with a challenge window instead of a trusted resolver, deposits from any coin through NEAR Intents (`customRecipientMsg` → `ft_transfer_call` into the pools), and a security audit.
+- **ODDZ.today Pools on mainnet.** Only with the right licences in the countries served. It would also need a decentralised oracle with a challenge window instead of a trusted resolver, deposits from any coin through NEAR Intents (`customRecipientMsg` → `ft_transfer_call` into the pools), and a security audit.
 - **Create a pool for any question.** When no venue lists a market, offer a Radar Pool for it. The pre-hackathon plugin already drafts these proposals.
 - **Price-gap alerts.** Notify the user when the same question is cheaper on one venue by more than a set number of cents.
 - **Market Radar for AI agents on NEAR.** Expose search, comparison and funding as tools an agent can call, for example "find the cheapest odds on Bitcoin $100k and fund it from my NEAR wallet".
