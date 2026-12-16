@@ -9,8 +9,8 @@ import { Account, JsonRpcProvider, KeyPairSigner } from "near-api-js";
 import { ed25519 } from "@noble/curves/ed25519";
 import bs58 from "bs58";
 
-export const POOLS_CONTRACT = process.env.POOLS_CONTRACT || "pools.hahzterry.testnet";
-export const POOLS_TOKEN = process.env.POOLS_TOKEN || "tusd.hahzterry.testnet";
+export const POOLS_CONTRACT = process.env.POOLS_CONTRACT || "pools.oddz.testnet";
+export const POOLS_TOKEN = process.env.POOLS_TOKEN || "tusd.oddz.testnet";
 const RPC = "https://rpc.testnet.fastnear.com";
 const TGAS = 1_000_000_000_000n;
 const D = 1_000_000n;
@@ -33,9 +33,27 @@ const errText = (e: unknown) => String((e as Error)?.message ?? e).split("\n")[0
 
 const provider = () => new JsonRpcProvider({ url: RPC });
 function ops() {
-  const id = process.env.OPS_ACCOUNT_ID, key = process.env.OPS_PRIVATE_KEY;
-  if (!id || !key) throw new Error("Relay is not configured (OPS_ACCOUNT_ID / OPS_PRIVATE_KEY)");
-  return new Account(id, provider(), KeyPairSigner.fromSecretKey(key as `ed25519:${string}`));
+  const id = "ops.oddz.testnet";
+  const key = process.env.OPS_PRIVATE_KEY?.trim();
+
+  if (!key) {
+    throw new Error("Missing OPS_PRIVATE_KEY");
+  }
+
+  console.log("[ODDZ RELAY]", {
+    operator: id,
+    configuredOperator: process.env.OPS_ACCOUNT_ID,
+    contract: POOLS_CONTRACT,
+    token: POOLS_TOKEN,
+    rpc: RPC,
+    hasPrivateKey: Boolean(key)
+  });
+
+  return new Account(
+    id,
+    provider(),
+    KeyPairSigner.fromSecretKey(key as `ed25519:${string}`)
+  );
 }
 const view = <T>(method: string, args: Record<string, unknown> = {}) =>
   provider().callFunction({ contractId: POOLS_CONTRACT, method, args }) as Promise<T>;
